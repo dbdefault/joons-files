@@ -1,0 +1,289 @@
+{
+  "schema_version": 1,
+  "args": [
+    "serve"
+  ],
+  "contracts": [
+    {
+      "tool": "files.list",
+      "arguments": {},
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "ok",
+          "probe",
+          "tool"
+        ],
+        "properties": {
+          "ok": {
+            "const": true
+          },
+          "probe": {
+            "const": true
+          },
+          "tool": {
+            "const": "files.list"
+          }
+        }
+      }
+    },
+    {
+      "tool": "files.read",
+      "arguments": {},
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "ok",
+          "probe",
+          "tool"
+        ],
+        "properties": {
+          "ok": {
+            "const": true
+          },
+          "probe": {
+            "const": true
+          },
+          "tool": {
+            "const": "files.read"
+          }
+        }
+      }
+    },
+    {
+      "tool": "files.write",
+      "metadata_only": true,
+      "arguments": {},
+      "schema": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "description": "File path"
+          },
+          "content": {
+            "type": "string",
+            "description": "Text content"
+          },
+          "mode": {
+            "type": "string",
+            "description": "create or append"
+          }
+        },
+        "required": [
+          "path",
+          "content",
+          "mode"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "tool": "files.search",
+      "arguments": {},
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "ok",
+          "probe",
+          "tool"
+        ],
+        "properties": {
+          "ok": {
+            "const": true
+          },
+          "probe": {
+            "const": true
+          },
+          "tool": {
+            "const": "files.search"
+          }
+        }
+      }
+    },
+    {
+      "tool": "files.find",
+      "arguments": {},
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "ok",
+          "probe",
+          "tool"
+        ],
+        "properties": {
+          "ok": {
+            "const": true
+          },
+          "probe": {
+            "const": true
+          },
+          "tool": {
+            "const": "files.find"
+          }
+        }
+      }
+    },
+    {
+      "tool": "files.du",
+      "arguments": {},
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "ok",
+          "probe",
+          "tool"
+        ],
+        "properties": {
+          "ok": {
+            "const": true
+          },
+          "probe": {
+            "const": true
+          },
+          "tool": {
+            "const": "files.du"
+          }
+        }
+      }
+    },
+    {
+      "tool": "files.trash",
+      "metadata_only": true,
+      "arguments": {},
+      "schema": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "description": "File or directory path"
+          }
+        },
+        "required": [
+          "path"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "tool": "files.replace",
+      "metadata_only": true,
+      "arguments": {},
+      "schema": {
+        "type": "object",
+        "properties": {
+          "find": {
+            "type": "string",
+            "description": "Text or pattern to find"
+          },
+          "replacement": {
+            "type": "string",
+            "description": "Replacement text"
+          },
+          "path": {
+            "type": "string",
+            "description": "File path"
+          }
+        },
+        "required": [
+          "find",
+          "replacement",
+          "path"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "tool": "files.diff",
+      "arguments": {},
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "ok",
+          "probe",
+          "tool"
+        ],
+        "properties": {
+          "ok": {
+            "const": true
+          },
+          "probe": {
+            "const": true
+          },
+          "tool": {
+            "const": "files.diff"
+          }
+        }
+      }
+    },
+    {
+      "tool": "files.dupes",
+      "arguments": {},
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "ok",
+          "probe",
+          "tool"
+        ],
+        "properties": {
+          "ok": {
+            "const": true
+          },
+          "probe": {
+            "const": true
+          },
+          "tool": {
+            "const": "files.dupes"
+          }
+        }
+      }
+    },
+    {
+      "tool": "files.copy",
+      "metadata_only": true,
+      "arguments": {},
+      "schema": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string",
+            "description": "Source path or remote"
+          },
+          "destination": {
+            "type": "string",
+            "description": "Destination path or remote"
+          }
+        },
+        "required": [
+          "source",
+          "destination"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "tool": "files.archive",
+      "metadata_only": true,
+      "arguments": {},
+      "schema": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "description": "Archive or file path"
+          },
+          "mode": {
+            "type": "string",
+            "description": "list or compress"
+          }
+        },
+        "required": [
+          "path",
+          "mode"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ]
+}

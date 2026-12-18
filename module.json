@@ -1,1 +1,178 @@
-{"args":["serve"],"executable":"joons-files","module":"JOONS Files 261218","product":"JOONS 3.0","repository":"dbdefault/joons-files","revision":"261218","schema_version":1,"targets":["windows-x86_64","linux-x86_64"],"tools":[{"category":"Files/List","description":"List a directory with eza or a plain listing fallback.","id":"files.list"},{"category":"Files/Read","description":"Read a text file with bat or a plain capped read fallback.","id":"files.read"},{"category":"Files/Write","description":"Create or append a text file. Requires user approval.","id":"files.write"},{"category":"Files/Search","description":"Search file contents with ripgrep; output unchanged.","id":"files.search"},{"category":"Files/Search","description":"Find files by name with fd; output unchanged.","id":"files.find"},{"category":"Files/Disk","description":"Disk usage with dust or gdu; output unchanged.","id":"files.du"},{"category":"Files/Delete","description":"Move to trash with trash-cli. Requires user approval.","id":"files.trash"},{"category":"Files/Write","description":"Find-and-replace in one file with sd. Requires user approval.","id":"files.replace"},{"category":"Files/Compare","description":"Structural diff with difftastic; output unchanged.","id":"files.diff"},{"category":"Files/Disk","description":"Find duplicate files with czkawka; output unchanged.","id":"files.dupes"},{"category":"Files/Copy","description":"Copy with rclone copy, never sync. Requires user approval.","id":"files.copy"},{"category":"Files/Archive","description":"List with 7-Zip or compress with zstd.","id":"files.archive"}],"transport":"stdio"}
+{
+  "args": [
+    "serve"
+  ],
+  "executable": "joons-files",
+  "module": "JOONS Files 261218",
+  "product": "JOONS 3.0",
+  "repository": "dbdefault/joons-files",
+  "revision": "261218",
+  "schema_version": 1,
+  "targets": [
+    "windows-x86_64",
+    "linux-x86_64"
+  ],
+  "tools": [
+    {
+      "category": "Files/List",
+      "description": "List a directory with eza or a plain listing fallback.",
+      "id": "files.list"
+    },
+    {
+      "category": "Files/Read",
+      "description": "Read a text file with bat or a plain capped read fallback.",
+      "id": "files.read"
+    },
+    {
+      "category": "Files/Write",
+      "description": "Create or append a text file. Requires user approval.",
+      "id": "files.write",
+      "metadata_only": true,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "description": "File path"
+          },
+          "content": {
+            "type": "string",
+            "description": "Text content"
+          },
+          "mode": {
+            "type": "string",
+            "description": "create or append"
+          }
+        },
+        "required": [
+          "path",
+          "content",
+          "mode"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "category": "Files/Search",
+      "description": "Search file contents with ripgrep; output unchanged.",
+      "id": "files.search"
+    },
+    {
+      "category": "Files/Search",
+      "description": "Find files by name with fd; output unchanged.",
+      "id": "files.find"
+    },
+    {
+      "category": "Files/Disk",
+      "description": "Disk usage with dust or gdu; output unchanged.",
+      "id": "files.du"
+    },
+    {
+      "category": "Files/Delete",
+      "description": "Move to trash with trash-cli. Requires user approval.",
+      "id": "files.trash",
+      "metadata_only": true,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "description": "File or directory path"
+          }
+        },
+        "required": [
+          "path"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "category": "Files/Write",
+      "description": "Find-and-replace in one file with sd. Requires user approval.",
+      "id": "files.replace",
+      "metadata_only": true,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "find": {
+            "type": "string",
+            "description": "Text or pattern to find"
+          },
+          "replacement": {
+            "type": "string",
+            "description": "Replacement text"
+          },
+          "path": {
+            "type": "string",
+            "description": "File path"
+          }
+        },
+        "required": [
+          "find",
+          "replacement",
+          "path"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "category": "Files/Compare",
+      "description": "Structural diff with difftastic; output unchanged.",
+      "id": "files.diff"
+    },
+    {
+      "category": "Files/Disk",
+      "description": "Find duplicate files with czkawka; output unchanged.",
+      "id": "files.dupes"
+    },
+    {
+      "category": "Files/Copy",
+      "description": "Copy with rclone copy, never sync. Requires user approval.",
+      "id": "files.copy",
+      "metadata_only": true,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string",
+            "description": "Source path or remote"
+          },
+          "destination": {
+            "type": "string",
+            "description": "Destination path or remote"
+          }
+        },
+        "required": [
+          "source",
+          "destination"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "category": "Files/Archive",
+      "description": "List with 7-Zip or compress with zstd.",
+      "id": "files.archive",
+      "metadata_only": true,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "description": "Archive or file path"
+          },
+          "mode": {
+            "type": "string",
+            "description": "list or compress"
+          }
+        },
+        "required": [
+          "path",
+          "mode"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ],
+  "transport": "stdio"
+}

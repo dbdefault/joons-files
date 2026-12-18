@@ -51,3 +51,11 @@ cargo clippy --all-targets -- -D warnings
 cargo test --locked
 cargo build --release --locked
 ```
+
+## Mixed tool contracts
+
+State-changing tools are declared `metadata_only` in `module.json` with their
+exact `input_schema`; live annotations set readOnlyHint false and
+destructiveHint true, and probes never invoke them. Read-only tools answer
+`JOONS_CONTRACT_PROBE=1` with an isolated probe response and execute no live
+program. Run `joons-developer check --server target/release/joons-files --contract files.contract.json --module module.json` (append `.exe` on Windows).
