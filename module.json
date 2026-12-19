@@ -59,7 +59,7 @@
     },
     {
       "category": "Files/Search",
-      "description": "Find files by name with fd; output unchanged.",
+      "description": "Find files by name with fd (fdfind on Debian/Ubuntu); output unchanged. Errors if neither is installed.",
       "id": "files.find"
     },
     {
@@ -117,12 +117,12 @@
     },
     {
       "category": "Files/Compare",
-      "description": "Structural diff with difftastic; output unchanged.",
+      "description": "Structural diff with difftastic; output unchanged. A difference is a normal result in stdout with exit_code 0, not an error.",
       "id": "files.diff"
     },
     {
       "category": "Files/Disk",
-      "description": "Find duplicate files with czkawka; output unchanged.",
+      "description": "Find duplicate files with czkawka (windows_czkawka_cli on Windows); output unchanged. Exit code 11 means duplicates found, a normal result. Czkawka ignores files under 8 KiB by default.",
       "id": "files.dupes"
     },
     {
