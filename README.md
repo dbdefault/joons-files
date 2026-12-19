@@ -16,12 +16,12 @@ joons-obsidian. This module handles general files only.
 | `files.read` | bat | Plain capped read fallback; `program` field says which ran |
 | `files.write` | (module) | Create or append only, no overwrite. Approval required |
 | `files.search` | ripgrep (`rg`) | Exit 1 means no matches |
-| `files.find` | fd | Errors if fd is not installed |
+| `files.find` | fd / fdfind | `fdfind` is the Debian/Ubuntu name; errors if neither is installed |
 | `files.du` | dust / gdu | Errors if neither is installed |
 | `files.trash` | trash-cli (`trash`) | Only delete path. Approval required |
 | `files.replace` | sd | Approval required |
-| `files.diff` | difftastic (`difft`) | |
-| `files.dupes` | czkawka (`czkawka_cli`) | |
+| `files.diff` | difftastic (`difft`) | A difference is a normal result in stdout with exit 0 (`--exit-code` is not passed) |
+| `files.dupes` | czkawka (`czkawka_cli` / `windows_czkawka_cli`) | WinGet uses the `windows_` name; exit 11 means duplicates found, a normal result; files under 8 KiB are ignored by czkawka default |
 | `files.copy` | rclone `copy` | Never `sync`. Approval required |
 | `files.archive` | 7-Zip (`7z`) / zstd | `mode=list` or `mode=compress` |
 

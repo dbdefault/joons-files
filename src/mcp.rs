@@ -94,7 +94,7 @@ const TOOLS: &[ToolDef] = &[
     },
     ToolDef {
         name: "files.find",
-        description: "Find files by name with fd; output unchanged. Errors if fd is not installed.",
+        description: "Find files by name with fd (fdfind on Debian/Ubuntu); output unchanged. Errors if neither is installed.",
         props: &[("pattern", "Name pattern"), ("path", "Directory path")],
         required: &["pattern", "path"],
         read_only: true,
@@ -126,14 +126,14 @@ const TOOLS: &[ToolDef] = &[
     },
     ToolDef {
         name: "files.diff",
-        description: "Structural diff of two files with difftastic; output unchanged.",
+        description: "Structural diff of two files with difftastic; output unchanged. A difference is a normal result in stdout with exit_code 0, not an error.",
         props: &[("a", "First file"), ("b", "Second file")],
         required: &["a", "b"],
         read_only: true,
     },
     ToolDef {
         name: "files.dupes",
-        description: "Find duplicate files under a path with czkawka; output unchanged.",
+        description: "Find duplicate files under a path with czkawka (windows_czkawka_cli on Windows); output unchanged. Exit code 11 means duplicates found, a normal result. Czkawka ignores files under 8 KiB by default.",
         props: &[("path", "Directory path")],
         required: &["path"],
         read_only: true,
