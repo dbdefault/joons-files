@@ -42,22 +42,65 @@ fn truncate(mut s: String) -> (String, bool) {
 
 /// Run a pure external program with explicit argv (no shell) and
 /// return stdout/stderr/exit code unchanged.
+
+/// Locate a pure external program when PATH lookup returns NotFound:
+/// 1) sibling directory of the current executable
+/// 2) standard Windows 7-Zip installation paths (without mutating global PATH).
+fn resolve_program_fallback(program: &str) -> Option<PathBuf> {
+    let mut candidates: Vec<PathBuf> = Vec::new();
+    if let Ok(exe) = std::env::current_exe() {
+        if let Some(dir) = exe.parent() {
+            candidates.push(dir.join(program));
+            #[cfg(windows)]
+            if !program.to_ascii_lowercase().ends_with(".exe") {
+                candidates.push(dir.join(format!("{program}.exe")));
+            }
+        }
+    }
+    #[cfg(windows)]
+    if program.eq_ignore_ascii_case("7z") || program.eq_ignore_ascii_case("7z.exe") {
+        for base in [
+            std::env::var_os("ProgramFiles"),
+            std::env::var_os("ProgramFiles(x86)"),
+        ]
+        .into_iter()
+        .flatten()
+        {
+            candidates.push(PathBuf::from(base).join("7-Zip").join("7z.exe"));
+        }
+    }
+    candidates.into_iter().find(|c| c.is_file())
+}
+
 pub async fn run_program(program: &str, args: &[String]) -> Result<ProgramOutput> {
     let mut cmd = Command::new(program);
     cmd.args(args)
         .stdin(Stdio::null())
         .stdout(Stdio::piped())
         .stderr(Stdio::piped());
-    let output = tokio::time::timeout(RUN_TIMEOUT, cmd.output())
+    let first = tokio::time::timeout(RUN_TIMEOUT, cmd.output())
         .await
-        .map_err(|_| FilesError::Io(format!("{program} timed out after 60s")))?
-        .map_err(|e| {
-            if e.kind() == std::io::ErrorKind::NotFound {
-                FilesError::MissingProgram(program.to_string())
+        .map_err(|_| FilesError::Io(format!("{program} timed out after 60s")))?;
+    let output = match first {
+        Ok(out) => out,
+        Err(e) if e.kind() == std::io::ErrorKind::NotFound => {
+            if let Some(fallback) = resolve_program_fallback(program) {
+                let mut fb_cmd = Command::new(&fallback);
+                fb_cmd
+                    .args(args)
+                    .stdin(Stdio::null())
+                    .stdout(Stdio::piped())
+                    .stderr(Stdio::piped());
+                tokio::time::timeout(RUN_TIMEOUT, fb_cmd.output())
+                    .await
+                    .map_err(|_| FilesError::Io(format!("{program} timed out after 60s")))?
+                    .map_err(|e2| FilesError::Io(format!("failed to run {program}: {e2}")))?
             } else {
-                FilesError::Io(format!("failed to run {program}: {e}"))
+                return Err(FilesError::MissingProgram(program.to_string()));
             }
-        })?;
+        }
+        Err(e) => return Err(FilesError::Io(format!("failed to run {program}: {e}"))),
+    };
     let (stdout, t1) = truncate(String::from_utf8_lossy(&output.stdout).into_owned());
     let (stderr, t2) = truncate(String::from_utf8_lossy(&output.stderr).into_owned());
     Ok(ProgramOutput {
