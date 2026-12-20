@@ -1,5 +1,15 @@
 # JOONS Files 261218
 
+## Maintainer quick start
+
+Start with the [standalone maintenance manual](MAINTENANCE.md) for the
+actual MCP inputs and outputs, dependencies, safe probes, troubleshooting,
+tests, upgrades and rollback. Read [AGENTS.md](AGENTS.md) before making
+changes. For a read-only local check after obtaining an authorized build,
+run `joons-files list .`; this can expose directory names. For isolated
+contract checks, follow the manual's probe procedure instead. Approval is
+enforced by the gateway, not this standalone executable.
+
 JOONS 3.0 general file module. Pure external CLI programs do the
 work; this Rust module only calls them with explicit arguments and
 returns stdout, stderr and exit code unchanged. No resident index,
