@@ -160,6 +160,47 @@ const TOOLS: &[ToolDef] = &[
     },
 ];
 
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn path_contract_exposes_required_arguments() {
+        let tools = FilesServer.tools();
+        for (name, required) in [
+            ("files.list", vec!["path"]),
+            ("files.read", vec!["path"]),
+            ("files.search", vec!["pattern", "path"]),
+            ("files.find", vec!["pattern", "path"]),
+            ("files.du", vec!["path"]),
+            ("files.diff", vec!["a", "b"]),
+            ("files.dupes", vec!["path"]),
+        ] {
+            let tool = tools.iter().find(|t| t.name == name).unwrap();
+            assert_eq!(tool.input_schema["required"], json!(required), "{name}");
+        }
+    }
+
+    #[test]
+    fn path_contract_respects_target_and_non_path_arguments() {
+        for key in ["path", "a", "b", "content", "pattern"] {
+            for value in [r"C:\", "D:/models", "/", "/home", "relative", "a:b"] {
+                let args = BTreeMap::from([(key.to_string(), json!(value))]);
+                let result = arg(&args, key);
+                if cfg!(unix)
+                    && !matches!(key, "content" | "pattern")
+                    && matches!(value, r"C:\" | "D:/models")
+                {
+                    let error = result.unwrap_err();
+                    assert!(error.message.contains("/home"));
+                } else {
+                    assert_eq!(result.unwrap(), value);
+                }
+            }
+        }
+    }
+}
+
 #[derive(Clone, Default)]
 pub struct FilesServer;
 
@@ -168,11 +209,8 @@ impl FilesServer {
         TOOLS
             .iter()
             .map(|def| {
-                let mut tool = Tool::new(
-                    def.name,
-                    def.description,
-                    schema(def.props, if def.read_only { &[] } else { def.required }),
-                );
+                let mut tool =
+                    Tool::new(def.name, def.description, schema(def.props, def.required));
                 tool.annotations = Some(annotations(def.read_only));
                 tool
             })
@@ -181,9 +219,21 @@ impl FilesServer {
 }
 
 fn arg<'a>(args: &'a BTreeMap<String, Value>, name: &str) -> Result<&'a str, ErrorData> {
-    args.get(name)
-        .and_then(Value::as_str)
-        .ok_or_else(|| ErrorData::invalid_params(format!("missing string argument '{name}'"), None))
+    let value = args.get(name).and_then(Value::as_str).ok_or_else(|| {
+        ErrorData::invalid_params(format!("missing string argument '{name}'"), None)
+    })?;
+    #[cfg(unix)]
+    if matches!(name, "path" | "a" | "b")
+        && matches!(value.as_bytes(), [drive, b':', b'/' | b'\\', ..] if drive.is_ascii_alphabetic())
+    {
+        return Err(ErrorData::invalid_params(
+            format!(
+                "Windows drive path in '{name}' on Linux. Use / for the root or /home for user directories; no path was converted."
+            ),
+            None,
+        ));
+    }
+    Ok(value)
 }
 
 fn map_err(e: FilesError) -> ErrorData {

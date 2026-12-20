@@ -6,7 +6,7 @@
   "contracts": [
     {
       "tool": "files.list",
-      "arguments": {},
+      "arguments": {"path": "."},
       "output_schema": {
         "type": "object",
         "required": [
@@ -29,7 +29,7 @@
     },
     {
       "tool": "files.read",
-      "arguments": {},
+      "arguments": {"path": "README.md"},
       "output_schema": {
         "type": "object",
         "required": [
@@ -80,7 +80,7 @@
     },
     {
       "tool": "files.search",
-      "arguments": {},
+      "arguments": {"pattern": "probe", "path": "."},
       "output_schema": {
         "type": "object",
         "required": [
@@ -103,7 +103,7 @@
     },
     {
       "tool": "files.find",
-      "arguments": {},
+      "arguments": {"pattern": "README.md", "path": "."},
       "output_schema": {
         "type": "object",
         "required": [
@@ -126,7 +126,7 @@
     },
     {
       "tool": "files.du",
-      "arguments": {},
+      "arguments": {"path": "."},
       "output_schema": {
         "type": "object",
         "required": [
@@ -195,7 +195,7 @@
     },
     {
       "tool": "files.diff",
-      "arguments": {},
+      "arguments": {"a": "README.md", "b": "README.md"},
       "output_schema": {
         "type": "object",
         "required": [
@@ -218,7 +218,7 @@
     },
     {
       "tool": "files.dupes",
-      "arguments": {},
+      "arguments": {"path": "."},
       "output_schema": {
         "type": "object",
         "required": [
