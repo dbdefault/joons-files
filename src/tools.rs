@@ -97,7 +97,10 @@ fn program_value(out: ProgramOutput) -> Value {
 /// listing from this module. The `program` field says which ran.
 pub async fn list(path: &str) -> Result<Value> {
     let p = Path::new(path);
-    if !p.exists() {
+    if !p
+        .try_exists()
+        .map_err(|e| FilesError::Invalid(format!("cannot stat {path}: {e}")))?
+    {
         return Err(FilesError::Invalid(format!("path does not exist: {path}")));
     }
     match run_program(
@@ -348,6 +351,12 @@ pub async fn archive(path: &str, mode: &str) -> Result<Value> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[tokio::test]
+    async fn list_does_not_hide_stat_errors_as_missing_paths() {
+        let err = list("invalid\0path").await.unwrap_err();
+        assert!(err.to_string().contains("cannot stat"), "{err}");
+    }
 
     #[tokio::test]
     async fn write_create_then_append_and_no_overwrite() {
